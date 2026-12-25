@@ -4,15 +4,19 @@
 > Embodied AI Flower - Physical Computing LCD Display Driver Preview
 
 [![GitHub](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![DATT3700](https://img.shields.io/badge/course-DATT3700-orange)](https://datt3700.com)
+[![DATT3700](https://img.shields.io/badge/course-DATT3700-orange)](https://github.com/dattodigm/DATT3700)
 
-Interactive eye animation preview tool for ESP32-driven LCD display in embodied AI flower installation.
+**[▶ Open the live demo](https://dattodigm.github.io/EyeSeed/)** · 在浏览器里预览机械花的眼睛，无需反复烧录 ESP32。
+
+EyeSeed previews the animated eyes shown on the LCD screens of [**The Garden's Response**](https://github.com/dattodigm/DATT3700), an interactive AI flower installation. It reads the same C header files the firmware uses, so teammates can adjust a look in the browser before flashing an ESP32.
+
+![EyeSeed previewing defaultEye.h](docs/images/preview.jpg)
 
 ## ✨ Features
 
-- 🎨 **Real-time Eye Rendering** - Firmware-level accurate 1:1 rendering of animated eyes
+- 🎨 **Real-time Eye Rendering** - Draws sclera, iris, pupil and eyelids from the firmware's own `.h` graphics
 - 🌐 **Bilingual Interface** - Switch between English and Chinese instantly
-- 📁 **One-Click Loading** - Auto-detect and load eye graphics from header files
+- 📁 **One-Click Loading** - Ten bundled eyes, or paste your own header file and parse it
 - 🎮 **Interactive Controls**
   - Adjustable gaze (X/Y offset)
   - Blink control
@@ -34,8 +38,8 @@ Visit: https://dattodigm.github.io/EyeSeed/
 1. **Clone the repository**
 
     ```bash 
-    git clone https://github.com/yourusername/eyeseed.git 
-    cd eyeseed
+    git clone https://github.com/dattodigm/EyeSeed.git 
+    cd EyeSeed
     ```
 
 2. **Open with a local server** (required for fetch API)
@@ -59,6 +63,7 @@ Visit: https://dattodigm.github.io/EyeSeed/
 1. In the **"Available Header Files"** section, click any `.h` file:
    - `catEye.h` - Feline vertical slit pupils
    - `defaultEye.h` - Standard human-like eye
+   - `doeEye.h` - Cartoon deer eye
    - `goatEye.h` - Rectangular pupils
    - `owlEye.h` - Large round pupils
    - `terminatorEye.h` - Red robotic glow
@@ -99,7 +104,7 @@ This project reverse-engineers the Adafruit Uncanny Eyes firmware for educationa
 
 ### How It Works
 
-The JavaScript renderer replicates the embedded C++ pipeline:
+The JavaScript renderer follows the stages of the embedded C++ pipeline. It is a visual preview, not an emulator: the iris is mapped mathematically instead of through the firmware's lookup table, and hardware timing is not simulated.
 
 ```paintext
 Original Firmware Flow:
@@ -120,8 +125,8 @@ JavaScript Replication:
 1. **RGB565 Decoding** - 16-bit color to RGB triplet conversion
 2. **Polar Coordinate Mapping** - Cartesian to polar transformation for iris rendering
 3. **Eyelid Tracking** - Dynamic threshold calculation based on gaze direction
-4. **Autonomous Animation** - Fractal-based eye movement simulation
-5. **Physical Blink Model** - Ease-in/out curves for natural eyelid motion
+4. **Autonomous Animation** - Randomised gaze targets with smoothed movement
+5. **Physical Blink Model** - Fast close and slower reopen, triggered at random
 
 ## 📚 References & Credits
 
@@ -150,7 +155,10 @@ eyeseed/
 │   ├── catEye.h
 │   ├── defaultEye.h
 │   └── ...
+├── docs/               # Screenshot and roadmap
 ├── eye_functions.cpp   # Original firmware reference
+├── M4_Eyes/            # Adafruit MONSTER M4SK eye assets (reference)
+├── adafruit _Uncanny_Eyes-master/  # Upstream Uncanny Eyes source (reference)
 └── README.md           # This file
 ```
 
@@ -158,7 +166,7 @@ eyeseed/
 
 1. Create or convert eye graphics to C header format
 2. Place `.h` files in the `data/` directory
-3. Update the file list in `index.html` line 737:
+3. Add the file name to the `files` list in `scanDataDirectory()` in `index.html`:
 ```javascript
    const files = [
      'yourNewEye.h',
@@ -168,9 +176,9 @@ eyeseed/
 ### Modifying Default Settings
 
 Edit `index.html`:
-- Line 283-291: Default LCD resolution
-- Line 309: Default skin color
-- Line 414: Default zoom level
+- `lcdW` / `lcdH`: Default LCD resolution
+- `skinColor`: Default skin color
+- `globalZoom`: Default zoom level
 
 ## 🎓 Course Context
 
@@ -194,79 +202,9 @@ The original Adafruit Uncanny Eyes library is released under the MIT license.
 
 Feel free to fork and adapt for your own projects!
 
-## TODO
+## 🗺️ Roadmap
 
-### 🚧 Roadmap / 路线图
-
-- [ ] **Image Converter Tool** - Convert PNG/JPEG to C header format  
-      **图像转换工具** - 将 PNG/JPEG 转换为 C 头文件格式
-
-- [ ] **More Preset Eye Designs** - Expand library with custom eye styles  
-      **增加更多预设眼睛设计** - 扩展自定义眼睛样式库
-
-- [ ] **Animation Performance Optimization** - Support higher frame rates (>60 FPS)  
-      **优化动画性能** - 支持更高帧率（>60 FPS）
-
-- [ ] **Enhanced Interactive Controls** - Blink frequency, pupil shape customization  
-      **添加更多交互控制** - 如眨眼频率、瞳孔形状等
-
-- [ ] **Eye Animation Sequence Recording & Playback**  
-      **眼睛动画序列录制与回放**
-
-- [ ] **Multi-language Support Expansion** - Add Japanese, Korean, etc.  
-      **多语言支持扩展** - 添加日语、韩语等
-
-- [ ] **Mobile Responsive Design** - Touch-friendly controls for smartphones/tablets  
-      **移动端响应式设计** - 适配手机/平板的触控操作
-
-- [ ] **Real-time Collaboration Mode** - Multiple users preview simultaneously  
-      **实时协作模式** - 多用户同时预览
-
-- [ ] **Export Configuration Presets** - Save and share LCD settings  
-      **导出配置预设** - 保存和分享 LCD 设置
-
-- [ ] **WebUSB Support** - Direct firmware upload from browser  
-      **WebUSB 支持** - 从浏览器直接上传固件
-
-- [ ] **3D Preview Mode** - Simulate eye appearance on curved surfaces  
-      **3D 预览模式** - 模拟曲面显示效果
-
-- [ ] **Audio Reactive Eyes** - Synchronize animation with sound input  
-      **音频反应眼睛** - 根据声音输入同步动画
-
-- [ ] **Team Documentation** - Contribution guidelines for teammates  
-      **团队文档** - 为队友添加贡献指南
-
-- [ ] **Hardware Integration Guide** - ESP32 pinout and wiring diagrams  
-      **硬件集成指南** - ESP32 引脚图和接线图
-
-- [ ] **Performance Profiling Tools** - Frame timing and memory usage analysis  
-      **性能分析工具** - 帧时间和内存使用分析
-
-### 💡 Additional TODO Suggestions
-
-> #### 🎨 Design & UX
-> - **Custom Eye Creator** - Visual editor to design eyes without coding
-> - **Color Palette Presets** - Pre-configured color schemes for different moods/themes
-> - **Preview on Different Screen Shapes** - Circle, rectangle, custom masks
-> 
-> #### 🔧 Technical
-> - **TypeScript Migration** - Better type safety and IDE support
-> - **Unit Tests** - Test rendering functions and layer parsing
-> - **CI/CD Pipeline** - Automated testing on pull requests
-> - **Bundle Size Optimization** - Reduce initial load time
-> 
-> #### 🌸 Project-Specific (Embodied AI Flower)
-> - **Flower Growth Animation** - Integrate eye movement with flower blooming stages
-> - **Environmental Sensor Integration** - React to light, temperature, touch
-> - **Multi-Flower Synchronization** - Coordinate eyes across multiple installations
-> - **Day/Night Cycle Adaptation** - Auto-adjust based on ambient light
-> 
-> #### 👥 Team Collaboration
-> - **Code Comments in Both Languages** - Ensure all teammates understand
-> - **API Documentation** - For future developers
-> - **Video Tutorials** - Quick start guide for non-technical team members
-- **Troubleshooting Guide** - Common issues and solutions
+Ideas for future work are collected in [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## 📞 Contact
 
